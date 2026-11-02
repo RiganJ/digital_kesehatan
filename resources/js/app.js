@@ -8,6 +8,25 @@ menuButton?.addEventListener('click', () => {
     mobileMenu.hidden = isOpen;
 });
 
+const closeMobileMenu = () => {
+    if (!menuButton || !mobileMenu || mobileMenu.hidden) return;
+
+    menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.setAttribute('aria-label', 'Buka menu navigasi');
+    mobileMenu.hidden = true;
+};
+
+window.addEventListener('resize', () => {
+    if (window.innerWidth > 1000) closeMobileMenu();
+});
+
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+        closeMobileMenu();
+        menuButton?.focus();
+    }
+});
+
 const updateScrollUi = () => {
     document.querySelector('[data-header]')?.classList.toggle('scrolled', window.scrollY > 12);
     const progress = document.querySelector('[data-reading-progress]');
